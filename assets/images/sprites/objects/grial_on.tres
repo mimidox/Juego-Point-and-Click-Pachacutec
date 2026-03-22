@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://dv3xysnq5wsst"]
+
+[ext_resource type="Texture2D" uid="uid://b01xbmrot2fu7" path="res://assets/images/sprites/objects/Hoja_de_sprites_de_objetos_y_terrenos-removebg-preview.png" id="1_buhqd"]
+
+[resource]
+resource_name = "quipu_icon"
+atlas = ExtResource("1_buhqd")
+region = Rect2(133, 264, 83, 75)

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cefj2b0jxjtpr"]
+
+[node name="Acto2" type="Node2D" unique_id=1638549784]
+
+[node name="Label" type="CanvasLayer" parent="." unique_id=1669530080]
+
+[node name="Label" type="Label" parent="Label" unique_id=400649025]
+offset_left = 376.0
+offset_top = 290.0
+offset_right = 563.0
+offset_bottom = 339.0
+theme_override_font_sizes/font_size = 36
+text = "Acto 2 — Próximamente
+"

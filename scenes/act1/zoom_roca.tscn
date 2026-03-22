@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bnw71koxiufh7"]
+
+[ext_resource type="Script" uid="uid://cafre8hgbypd2" path="res://scripts/act1/zoom_roca.gd" id="1_mw12l"]
+[ext_resource type="Texture2D" uid="uid://bvexmhft8m1qk" path="res://assets/images/backgrounds/OrillaZoom.png" id="2_pj0ep"]
+
+[node name="Contenedor" type="Node2D" unique_id=291734489]
+script = ExtResource("1_mw12l")
+
+[node name="ZoomRoca" type="CanvasLayer" parent="." unique_id=795416546]
+layer = 50
+
+[node name="ColorRect" type="ColorRect" parent="ZoomRoca" unique_id=267044097]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="FondoRoca" type="Sprite2D" parent="ZoomRoca" unique_id=1475294530]
+position = Vector2(602, 319)
+scale = Vector2(2.656958, 1.8000001)
+texture = ExtResource("2_pj0ep")
+
+[node name="Label" type="Label" parent="ZoomRoca/FondoRoca" unique_id=2131109502]
+offset_left = -111.781975
+offset_top = 82.22221
+offset_right = 111.218025
+offset_bottom = 105.22221
+text = "El orden altera el resultado..."
+
+[node name="BotonCerrar" type="Button" parent="ZoomRoca" unique_id=1788647309]
+offset_left = 929.0
+offset_top = 106.0
+offset_right = 974.0
+offset_bottom = 151.0
+theme_override_font_sizes/font_size = 24
+text = "X"

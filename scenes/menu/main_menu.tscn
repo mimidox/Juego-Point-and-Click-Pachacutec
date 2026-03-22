@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dc051je2joegj"]
+
+[ext_resource type="Texture2D" uid="uid://udtj6c4y4d6w" path="res://assets/images/backgrounds/menu2.png" id="1_nl8w3"]
+[ext_resource type="Script" uid="uid://codmey61s5fbt" path="res://scripts/menu/main_menu.gd" id="1_xn6kt"]
+[ext_resource type="Texture2D" uid="uid://dupbeo2nh6bah" path="res://assets/images/sprites/objects/Titulo.tres" id="2_3rkf3"]
+[ext_resource type="Texture2D" uid="uid://d4jgo4bfa1ddv" path="res://assets/images/sprites/objects/jugar.tres" id="3_247la"]
+[ext_resource type="Texture2D" uid="uid://dlf52tp78s4i" path="res://assets/images/sprites/objects/opciones.tres" id="4_hj162"]
+[ext_resource type="Texture2D" uid="uid://b3d3jkne6vfvg" path="res://assets/images/sprites/objects/salir.tres" id="5_xn6kt"]
+
+[node name="MainMenu" type="Node2D" unique_id=1374502560]
+script = ExtResource("1_xn6kt")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=80964423]
+position = Vector2(576, 324)
+texture = ExtResource("1_nl8w3")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1587776432]
+layer = 10
+
+[node name="Titulo" type="TextureRect" parent="UI" unique_id=1652442762]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_3rkf3")
+
+[node name="Botones" type="VBoxContainer" parent="UI" unique_id=1979019357]
+offset_left = 426.0
+offset_top = 320.0
+offset_right = 726.0
+offset_bottom = 520.0
+theme_override_constants/separation = 20
+
+[node name="BotonJugar" type="Button" parent="UI/Botones" unique_id=312821584]
+layout_mode = 2
+icon = ExtResource("3_247la")
+icon_alignment = 1
+
+[node name="BotonConfig" type="Button" parent="UI/Botones" unique_id=1935423150]
+layout_mode = 2
+icon = ExtResource("4_hj162")
+icon_alignment = 1
+
+[node name="BotonSalir" type="Button" parent="UI/Botones" unique_id=328968721]
+layout_mode = 2
+icon = ExtResource("5_xn6kt")
+icon_alignment = 1

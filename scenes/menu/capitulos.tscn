@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://cbybwvj4bmp6o"]
+
+[ext_resource type="Texture2D" uid="uid://foq15eeikdd5" path="res://assets/images/sprites/objects/niveles.png" id="1_fvg33"]
+[ext_resource type="Texture2D" uid="uid://tmcckr5t1jex" path="res://assets/images/sprites/objects/nivel1.tres" id="2_ntx27"]
+[ext_resource type="Texture2D" uid="uid://sotyqc2xennx" path="res://assets/images/sprites/objects/nivel2.tres" id="3_xhfcs"]
+[ext_resource type="Texture2D" uid="uid://5vyxe5xm3vba" path="res://assets/images/sprites/objects/nivel3.tres" id="4_warnr"]
+[ext_resource type="Script" uid="uid://c82yfrt7spjrm" path="res://scripts/menu/capitulos.gd" id="5_warnr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5645"]
+atlas = ExtResource("4_warnr")
+
+[node name="Capitulos" type="Node2D" unique_id=942597922]
+script = ExtResource("5_warnr")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=769202390]
+position = Vector2(576, 324)
+texture = ExtResource("1_fvg33")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1904117639]
+layer = 10
+
+[node name="Titulo" type="Label" parent="UI" unique_id=225031089]
+offset_left = 326.0
+offset_top = 60.0
+offset_right = 826.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(1, 0.8235294, 0.19607843, 1)
+theme_override_font_sizes/font_size = 36
+text = "Selecciona un Capítulo"
+horizontal_alignment = 1
+
+[node name="Tarjetas" type="HBoxContainer" parent="UI" unique_id=1263537627]
+offset_left = 76.0
+offset_top = 180.0
+offset_right = 594.0
+offset_bottom = 510.0
+theme_override_constants/separation = 30
+
+[node name="Tarjeta1" type="PanelContainer" parent="UI/Tarjetas" unique_id=247613668]
+custom_minimum_size = Vector2(300, 350)
+layout_mode = 2
+
+[node name="Contenido1" type="VBoxContainer" parent="UI/Tarjetas/Tarjeta1" unique_id=104449379]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Nombre1" type="Label" parent="UI/Tarjetas/Tarjeta1/Contenido1" unique_id=994147648]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8235294, 0.19607843, 1)
+theme_override_font_sizes/font_size = 24
+text = "Capitulo I"
+horizontal_alignment = 1
+
+[node name="Desc1" type="Label" parent="UI/Tarjetas/Tarjeta1/Contenido1" unique_id=942973308]
+layout_mode = 2
+text = "Susurpuquio⬇️La Laguna Mágica"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BotonCap1" type="Button" parent="UI/Tarjetas/Tarjeta1/Contenido1" unique_id=274925568]
+layout_mode = 2
+icon = ExtResource("2_ntx27")
+icon_alignment = 1
+
+[node name="Tarjeta2" type="PanelContainer" parent="UI/Tarjetas" unique_id=1673812281]
+custom_minimum_size = Vector2(300, 350)
+layout_mode = 2
+
+[node name="Contenido2" type="VBoxContainer" parent="UI/Tarjetas/Tarjeta2" unique_id=1977444721]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Nombre2" type="Label" parent="UI/Tarjetas/Tarjeta2/Contenido2" unique_id=631094459]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8235294, 0.19607843, 1)
+theme_override_font_sizes/font_size = 24
+text = "Capitulo II"
+horizontal_alignment = 1
+
+[node name="Desc2" type="Label" parent="UI/Tarjetas/Tarjeta2/Contenido2" unique_id=2132566403]
+layout_mode = 2
+text = "Camino al Qosqo⬇️Ruta Hanan"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BotonCap2" type="Button" parent="UI/Tarjetas/Tarjeta2/Contenido2" unique_id=101568041]
+layout_mode = 2
+disabled = true
+icon = ExtResource("3_xhfcs")
+icon_alignment = 1
+
+[node name="Tarjeta3" type="PanelContainer" parent="UI/Tarjetas" unique_id=730007448]
+custom_minimum_size = Vector2(300, 350)
+layout_mode = 2
+
+[node name="Contenido3" type="VBoxContainer" parent="UI/Tarjetas/Tarjeta3" unique_id=1330744678]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Nombre3" type="Label" parent="UI/Tarjetas/Tarjeta3/Contenido3" unique_id=1334420885]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8235294, 0.19607843, 1)
+theme_override_font_sizes/font_size = 24
+text = "Capitulo I"
+horizontal_alignment = 1
+
+[node name="Desc3" type="Label" parent="UI/Tarjetas/Tarjeta3/Contenido3" unique_id=2003157601]
+layout_mode = 2
+text = "Susurpuquio⬇️La Laguna Mágica"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BotonCap3" type="Button" parent="UI/Tarjetas/Tarjeta3/Contenido3" unique_id=432764161]
+layout_mode = 2
+disabled = true
+icon = SubResource("AtlasTexture_t5645")
+icon_alignment = 1
+
+[node name="BotonVolver" type="Button" parent="UI" unique_id=335425600]
+custom_minimum_size = Vector2(120, 40)
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 105.0
+offset_bottom = 61.0
+text = "← Volver"

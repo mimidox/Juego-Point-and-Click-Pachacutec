@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://da3offln3gmhp"]
+
+[ext_resource type="Texture2D" uid="uid://bpy85oraeo8od" path="res://assets/images/backgrounds/Orilla2.png" id="1_6yar5"]
+[ext_resource type="Script" uid="uid://4igohokrddi3" path="res://scripts/act1/orilla.gd" id="1_eq56o"]
+[ext_resource type="Texture2D" uid="uid://c1np5oqpskg1g" path="res://assets/images/sprites/objects/boceto.tres" id="3_s3p63"]
+[ext_resource type="PackedScene" uid="uid://dj61u28asibfu" path="res://scenes/global/hub/hud.tscn" id="4_si4hu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s3p63"]
+radius = 30.0
+
+[node name="Orilla" type="Node2D" unique_id=549435738]
+script = ExtResource("1_eq56o")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=498187300]
+position = Vector2(576, 324)
+texture = ExtResource("1_6yar5")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1273003402]
+
+[node name="TextoPista" type="Label" parent="HUD" unique_id=156776170]
+offset_left = 376.0
+offset_top = 560.0
+offset_right = 649.0
+offset_bottom = 583.0
+theme_override_colors/font_color = Color(0.7058824, 0.8235294, 1, 1)
+text = "La historia sugiere el orden"
+
+[node name="FlechaDerecha" type="Button" parent="HUD" unique_id=753734335]
+offset_left = 1010.0
+offset_top = 290.0
+offset_right = 1130.0
+offset_bottom = 340.0
+theme_override_font_sizes/font_size = 18
+text = "Laguna →"
+
+[node name="Simbolo1" type="Sprite2D" parent="." unique_id=1050592393]
+modulate = Color(1, 1, 1, 0.59607846)
+position = Vector2(138.04385, 356.95105)
+scale = Vector2(0.22978069, 0.23679069)
+texture = ExtResource("3_s3p63")
+
+[node name="ZonaRoca" type="Area2D" parent="." unique_id=669369709]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaRoca" unique_id=1173598018]
+position = Vector2(139, 358)
+shape = SubResource("CircleShape2D_s3p63")
+
+[node name="HUDGlobal" parent="." unique_id=1439337548 instance=ExtResource("4_si4hu")]

@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://bxdm36cjdy8xe"]
+
+[ext_resource type="Texture2D" uid="uid://dvhpl7qnmspxy" path="res://assets/images/sprites/objects/simbolos.png" id="1_38lnm"]
+
+[resource]
+atlas = ExtResource("1_38lnm")
+region = Rect2(984, 8, 128, 136)

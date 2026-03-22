@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://dj61u28asibfu"]
+
+[ext_resource type="Script" uid="uid://dlts1iir60crq" path="res://scripts/hud/hud.gd" id="1_ed3ka"]
+[ext_resource type="Texture2D" uid="uid://eqtbf8nq0wfb" path="res://assets/images/sprites/objects/grial_off.tres" id="1_m1oas"]
+[ext_resource type="Texture2D" uid="uid://ddl1ku8rqjs3r" path="res://assets/images/sprites/objects/manoderecha.tres" id="3_vrtsr"]
+[ext_resource type="Texture2D" uid="uid://bkb7hnxlejxy0" path="res://assets/images/sprites/objects/manoizquierda.tres" id="4_g7s45"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1439337548]
+script = ExtResource("1_ed3ka")
+
+[node name="TopBar" type="PanelContainer" parent="." unique_id=358757169]
+custom_minimum_size = Vector2(1152, 50)
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TopContenido" type="HBoxContainer" parent="TopBar" unique_id=1558382621]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="SyncLabel" type="Label" parent="TopBar/TopContenido" unique_id=37924171]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7058824, 0.7058824, 0.7058824, 1)
+text = "0%"
+
+[node name="SyncBar" type="ProgressBar" parent="TopBar/TopContenido" unique_id=1652092758]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+show_percentage = false
+
+[node name="Inventario" type="HBoxContainer" parent="TopBar/TopContenido" unique_id=184429056]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SlotGrial" type="TextureRect" parent="TopBar/TopContenido/Inventario" unique_id=101006112]
+modulate = Color(1, 1, 1, 0.19607843)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("1_m1oas")
+expand_mode = 3
+
+[node name="SlotMacana" type="TextureRect" parent="TopBar/TopContenido/Inventario" unique_id=1987806787]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+expand_mode = 3
+
+[node name="SlotQuipu" type="TextureRect" parent="TopBar/TopContenido/Inventario" unique_id=636191328]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+expand_mode = 3
+
+[node name="ButtonSettings" type="Button" parent="TopBar/TopContenido" unique_id=1200026521]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "⚙"
+
+[node name="BottomBar" type="PanelContainer" parent="." unique_id=750393618]
+offset_top = 598.0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="BottomContenido" type="VBoxContainer" parent="BottomBar" unique_id=1137980853]
+layout_mode = 2
+
+[node name="Fila1" type="HBoxContainer" parent="BottomBar/BottomContenido" unique_id=1893989905]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="SceneLabel" type="Label" parent="BottomBar/BottomContenido/Fila1" unique_id=1079029625]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+theme_override_font_sizes/font_size = 14
+text = "Act 1: Susurpuquio"
+
+[node name="NPCLabel" type="Label" parent="BottomBar/BottomContenido/Fila1" unique_id=1227414831]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8627451, 0.39215687, 1)
+theme_override_font_sizes/font_size = 14
+text = "Hablando con: Illa Teqse"
+
+[node name="ObjetivoLabel" type="Label" parent="BottomBar/BottomContenido" unique_id=148430459]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5882353, 0.8627451, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "Objetivo: Encuentra los símbolos en el lago"
+
+[node name="ManoIzquierda" type="Sprite2D" parent="." unique_id=2080661410]
+position = Vector2(155, 450.00003)
+scale = Vector2(1.943038, 1.9509805)
+texture = ExtResource("3_vrtsr")
+
+[node name="ManoDerecha" type="Sprite2D" parent="." unique_id=1479678259]
+position = Vector2(997.00006, 469.99997)
+scale = Vector2(1.8333334, 1.6776316)
+texture = ExtResource("4_g7s45")

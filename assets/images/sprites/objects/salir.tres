@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://b3d3jkne6vfvg"]
+
+[ext_resource type="Texture2D" uid="uid://nnqw5t30lpin" path="res://assets/images/sprites/objects/menu.png" id="1_vauga"]
+
+[resource]
+atlas = ExtResource("1_vauga")
+region = Rect2(504, 566, 271, 84)

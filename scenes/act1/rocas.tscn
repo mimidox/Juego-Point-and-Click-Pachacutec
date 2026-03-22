@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://ccj88n0ocdml"]
+
+[ext_resource type="Script" uid="uid://c3rxc8pa18ewo" path="res://scripts/act1/rocas.gd" id="1_4xu7y"]
+[ext_resource type="Texture2D" uid="uid://bifngsgcjmxrn" path="res://assets/images/backgrounds/Rocas2.png" id="2_4xu7y"]
+[ext_resource type="Texture2D" uid="uid://g73qspkqr6va" path="res://assets/images/sprites/objects/simbolo_luna.tres" id="2_5pxcn"]
+[ext_resource type="Texture2D" uid="uid://dr3uqqsymx1u8" path="res://assets/images/sprites/objects/simbolo_sol.tres" id="3_4xu7y"]
+[ext_resource type="PackedScene" uid="uid://dj61u28asibfu" path="res://scenes/global/hub/hud.tscn" id="5_jxh2g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4xu7y"]
+radius = 35.69314
+
+[node name="Rocas" type="Node2D" unique_id=549435738]
+script = ExtResource("1_4xu7y")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=498187300]
+position = Vector2(576, 324)
+texture = ExtResource("2_4xu7y")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1273003402]
+
+[node name="TextoPista" type="Label" parent="HUD" unique_id=156776170]
+offset_left = 376.0
+offset_top = 560.0
+offset_right = 649.0
+offset_bottom = 583.0
+theme_override_colors/font_color = Color(0.7058824, 0.8235294, 1, 1)
+text = "Símbolos grabados... recuérdalos"
+
+[node name="FlechaIzquierda" type="Button" parent="HUD" unique_id=1941472738]
+offset_left = 20.0
+offset_top = 290.0
+offset_right = 140.0
+offset_bottom = 340.0
+theme_override_font_sizes/font_size = 18
+text = "← Laguna"
+
+[node name="FlechaDerecha" type="Button" parent="HUD" unique_id=671996632]
+offset_left = 1010.0
+offset_top = 290.0
+offset_right = 1130.0
+offset_bottom = 340.0
+theme_override_font_sizes/font_size = 18
+text = "Cueva →"
+
+[node name="Simbolo1" type="Area2D" parent="." unique_id=1471215342]
+position = Vector2(765, 445)
+
+[node name="Sprite" type="Sprite2D" parent="Simbolo1" unique_id=1818370540]
+modulate = Color(1, 1, 1, 0.74509805)
+scale = Vector2(0.55982906, 0.4020979)
+texture = ExtResource("2_5pxcn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Simbolo1" unique_id=1797582650]
+shape = SubResource("CircleShape2D_4xu7y")
+
+[node name="Simbolo2" type="Area2D" parent="." unique_id=1544538611]
+position = Vector2(897, 438)
+
+[node name="Sprite" type="Sprite2D" parent="Simbolo2" unique_id=1071054507]
+modulate = Color(1, 1, 1, 0.15294118)
+scale = Vector2(0.55982906, 0.4020979)
+texture = ExtResource("3_4xu7y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Simbolo2" unique_id=1682724014]
+shape = SubResource("CircleShape2D_4xu7y")
+
+[node name="HUDGlobal" parent="." unique_id=1439337548 instance=ExtResource("5_jxh2g")]

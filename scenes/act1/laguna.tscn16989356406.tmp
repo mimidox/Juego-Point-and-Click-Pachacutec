@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://d12wx5ohmml47"]
+
+[ext_resource type="Script" uid="uid://bpu51ohlkphsd" path="res://scripts/act1/susurpuquio.gd" id="1_q880o"]
+[ext_resource type="Texture2D" uid="uid://cwdpyrfue7xwd" path="res://assets/images/backgrounds/susurpuquio.png" id="1_wvdq5"]
+[ext_resource type="Script" uid="uid://b83msynnpjlak" path="res://scripts/act1/grial.gd" id="2_0nvfr"]
+[ext_resource type="Texture2D" uid="uid://eqtbf8nq0wfb" path="res://assets/images/sprites/objects/grial_off.tres" id="2_g8ue5"]
+[ext_resource type="Texture2D" uid="uid://dv3xysnq5wsst" path="res://assets/images/sprites/objects/grial_on.tres" id="3_g8ue5"]
+[ext_resource type="PackedScene" uid="uid://b02ndda5wpd7m" path="res://scenes/global/transitions/fade_transition.tscn" id="5_eg6d3"]
+[ext_resource type="PackedScene" uid="uid://dj61u28asibfu" path="res://scenes/global/hub/hud.tscn" id="7_jwc77"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wvdq5"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, -1, 0)
+gravity = Vector3(0, -30, 0)
+scale_min = 2.0
+scale_max = 5.0
+color = Color(0.53333336, 0.8666667, 1, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q880o"]
+radius = 40.0
+
+[sub_resource type="Animation" id="Animation_g8ue5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GrialSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GrialSprite:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_g8ue5")]
+}
+
+[sub_resource type="Animation" id="Animation_eg6d3"]
+resource_name = "activar"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GrialSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75, 0.76666665, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.4, 1.4), Vector2(1.4, 1.4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GrialSprite:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.75, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_g8ue5"), ExtResource("2_g8ue5"), ExtResource("3_g8ue5"), ExtResource("3_g8ue5")]
+}
+
+[sub_resource type="Animation" id="Animation_q880o"]
+resource_name = "brillar"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GrialSprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_g8ue5"), ExtResource("3_g8ue5"), ExtResource("2_g8ue5")]
+}
+
+[sub_resource type="Animation" id="Animation_0nvfr"]
+resource_name = "flotar"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GrialSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eg6d3"]
+_data = {
+&"RESET": SubResource("Animation_g8ue5"),
+&"activar": SubResource("Animation_eg6d3"),
+&"brillar": SubResource("Animation_q880o"),
+&"flotar": SubResource("Animation_0nvfr")
+}
+
+[node name="Susurpuquio" type="Node2D" unique_id=836487814]
+script = ExtResource("1_q880o")
+
+[node name="MusicaAmbiente" type="AudioStreamPlayer2D" parent="." unique_id=388041437]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=856843387]
+position = Vector2(576, 324)
+texture = ExtResource("1_wvdq5")
+
+[node name="IonizationParticles" type="GPUParticles2D" parent="." unique_id=1595290163]
+position = Vector2(490, 355)
+amount = 40
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_wvdq5")
+
+[node name="GrialTrigger" type="Area2D" parent="." unique_id=985200747]
+position = Vector2(490, 355)
+script = ExtResource("2_0nvfr")
+
+[node name="GrialSprite" type="Sprite2D" parent="GrialTrigger" unique_id=1302618990]
+texture = ExtResource("2_g8ue5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrialTrigger" unique_id=293719862]
+visible = false
+shape = SubResource("CircleShape2D_q880o")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GrialTrigger" unique_id=294098888]
+libraries/ = SubResource("AnimationLibrary_eg6d3")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=705733896]
+layer = 10
+
+[node name="DialogoPanel" type="Control" parent="HUD" unique_id=1995728750]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 76.0
+offset_top = 468.0
+offset_right = 1076.0
+offset_bottom = 618.0
+
+[node name="Fondo" type="PanelContainer" parent="HUD/DialogoPanel" unique_id=1643535708]
+layout_mode = 0
+offset_right = 1000.0
+offset_bottom = 150.0
+
+[node name="Contenido" type="VBoxContainer" parent="HUD/DialogoPanel/Fondo" unique_id=1588098104]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NombreNPC" type="Label" parent="HUD/DialogoPanel/Fondo/Contenido" unique_id=1665530496]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8666667, 0.39215687, 1)
+theme_override_font_sizes/font_size = 18
+text = "Illa Teqse"
+
+[node name="TextoDialogo" type="Label" parent="HUD/DialogoPanel/Fondo/Contenido" unique_id=353328402]
+layout_mode = 2
+text = "..."
+autowrap_mode = 2
+
+[node name="BotonContinuar" type="Button" parent="HUD/DialogoPanel" unique_id=1626191335]
+layout_mode = 0
+offset_left = 870.0
+offset_top = 110.0
+offset_right = 990.0
+offset_bottom = 145.0
+text = "Continuar"
+
+[node name="FlechaIzquierda" type="Button" parent="HUD" unique_id=898092856]
+offset_left = 20.0
+offset_top = 290.0
+offset_right = 140.0
+offset_bottom = 340.0
+theme_override_font_sizes/font_size = 18
+text = "← Orilla"
+
+[node name="FlechaDerecha" type="Button" parent="HUD" unique_id=484532183]
+offset_left = 1010.0
+offset_top = 290.0
+offset_right = 1130.0
+offset_bottom = 340.0
+theme_override_font_sizes/font_size = 18
+text = "Rocas →"
+
+[node name="Transicion" type="CanvasLayer" parent="." unique_id=179855972]
+
+[node name="FadeTransition_tscn" parent="Transicion" unique_id=831607223 instance=ExtResource("5_eg6d3")]
+
+[node name="HUD2" parent="." unique_id=1439337548 instance=ExtResource("7_jwc77")]
+
+[connection signal="input_event" from="GrialTrigger" to="GrialTrigger" method="_on_input_event"]
+[connection signal="mouse_entered" from="GrialTrigger" to="GrialTrigger" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="GrialTrigger" to="GrialTrigger" method="_on_mouse_exited"]
